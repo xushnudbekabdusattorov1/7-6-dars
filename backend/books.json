@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "O'tkan kunlar",
+    "author": "Abdulla Qodiriy",
+    "year": 1925,
+    "genre": "Roman"
+  },
+  {
+    "id": 2,
+    "title": "Sarob",
+    "author": "Abdulla Qodiriy",
+    "year": 1936,
+    "genre": "Roman"
+  },
+  {
+    "id": 3,
+    "title": "Kecha va kunduz",
+    "author": "Cho'lpon",
+    "year": 1936,
+    "genre": "Roman"
+  },
+  {
+    "id": 4,
+    "title": "Shum bola",
+    "author": "G'afur G'ulom",
+    "year": 1936,
+    "genre": "Qissa"
+  },
+  {
+    "id": 5,
+    "title": "Ulug'bek xazinasi",
+    "author": "Odil Yoqubov",
+    "year": 1973,
+    "genre": "Tarixiy roman"
+  },
+  {
+    "id": 6,
+    "title": "Yulduzli tunlar",
+    "author": "Pirimqul Qodirov",
+    "year": 1978,
+    "genre": "Tarixiy roman"
+  },
+  {
+    "id": 1775548704480,
+    "title": "Frontendni o'rganish",
+    "author": "Xushnudbek Abdusattorov",
+    "year": 2026,
+    "genre": "ilmiy"
+  },
+  {
+    "id": 1775548726399,
+    "title": "biubb",
+    "author": "fgdfgfd",
+    "year": 4244,
+    "genre": "fdgf"
+  },
+  {
+    "id": 1775548750614,
+    "title": "assad",
+    "author": "sfdsa",
+    "year": 2026,
+    "genre": "sdfs"
+  },
+  {
+    "id": 1775548939449,
+    "title": "utcukygvhbj",
+    "author": "ewe",
+    "year": -1,
+    "genre": "dgff"
+  }
+]

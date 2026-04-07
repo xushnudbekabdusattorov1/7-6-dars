@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kutubxona</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">&#9741;</span>
+        <span class="logo-text">Kutubxona</span>
+      </div>
+      <span id="book-count" class="book-count"></span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Yangi kitob qo'shish formasi -->
+    <section class="form-section">
+      <h2 class="section-title">Yangi kitob qo'shish</h2>
+      <form id="add-form" class="add-form">
+        <div class="form-row">
+          <input type="text" id="title" placeholder="Kitob nomi" class="input" required />
+          <input type="text" id="author" placeholder="Muallif" class="input" required />
+        </div>
+        <div class="form-row">
+          <input type="number" id="year" placeholder="Yil" class="input" required />
+          <input type="text" id="genre" placeholder="Janr" class="input" required />
+        </div>
+        <button type="submit" class="btn-add">+ Qo'shish</button>
+      </form>
+    </section>
+
+    <!-- Holat xabarlari -->
+    <div id="status" class="status hidden"></div>
+
+    <!-- Kitoblar ro'yxati -->
+    <section class="list-section">
+      <h2 class="section-title">Kitoblar ro'yxati</h2>
+      <div id="book-list" class="book-grid">
+        <!-- kitoblar shu yerga JS orqali chiqariladi -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kutubxona — API Reference</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f5f0e8;
+      --surface:  #fdfaf4;
+      --border:   #e0d8c8;
+      --text:     #1c1812;
+      --muted:    #7a6f5e;
+      --accent:   #3d2b1f;
+      --code-bg:  #f0ece0;
+      --get:      #2e6e4e;
+      --get-bg:   #e8f5ee;
+      --post:     #185fa5;
+      --post-bg:  #e6f1fb;
+      --del:      #a32d2d;
+      --del-bg:   #fdf0f0;
+      --radius:   10px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      padding: 0 0 60px;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--accent);
+      padding: 0 40px;
+    }
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon { font-size: 20px; color: #d4a96a; }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fdfaf4;
+    }
+    .header-tag {
+      font-size: 12px;
+      color: rgba(253,250,244,0.45);
+      font-weight: 300;
+    }
+
+    /* CONTENT */
+    .content {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 40px 0;
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .page-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    /* BASE URL */
+    .base-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .base-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+    }
+    .base-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* SECTION LABEL */
+    .section-lbl {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* ENDPOINT CARD */
+    .ep {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .ep-head {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 20px;
+      min-width: 64px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .get  { background: var(--get-bg);  color: var(--get); }
+    .post { background: var(--post-bg); color: var(--post); }
+    .del  { background: var(--del-bg);  color: var(--del); }
+
+    .ep-path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .ep-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .ep-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .row-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    /* CODE BLOCK */
+    .code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.7;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .kw  { color: #7F77DD; }
+    .str { color: #2e6e4e; }
+    .num { color: #BA7517; }
+    .key { color: #185fa5; }
+    .cm  { color: #a09080; font-style: italic; }
+
+    /* TWO COL */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* STATUS BADGES */
+    .status-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .sc {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .s200 { background: var(--get-bg);  color: var(--get); }
+    .s201 { background: var(--post-bg); color: var(--post); }
+    .s400 { background: #fff8e8;        color: #854f0b; }
+    .s404 { background: var(--del-bg);  color: var(--del); }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    /* NOTES */
+    .notes { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .note strong { color: var(--accent); }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: var(--code-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .content { padding: 24px 20px 0; }
+      .two-col { grid-template-columns: 1fr; }
+      .ep-desc { display: none; }
+      .header { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">◥</span>
+      <span class="logo-text">Kutubxona</span>
+    </div>
+    <span class="header-tag">API Reference</span>
+  </div>
+</header>
+
+<div class="content">
+
+  <h1 class="page-title">API hujjati</h1>
+  <p class="page-sub">Frontend da fetch so'rovlarini yozishdan oldin shu hujjatni o'qing</p>
+
+  <div class="base-bar">
+    <span class="base-label">Base URL</span>
+    <span class="base-url">http://localhost:3001</span>
+  </div>
+
+  <div class="section-lbl">Endpointlar</div>
+
+  <!-- GET -->
+  <div class="ep">
+    <div class="ep-head">
+      <span class="badge get">GET</span>
+      <span class="ep-path">/api/books</span>
+      <span class="ep-desc">Barcha kitoblarni olish</span>
+    </div>
+    <div class="ep-body">
+      <div>
+        <div class="row-label">So'rov (request)</div>
+        <div class="code"><span class="cm">// Hech qanday body yoki header kerak emas</span>
+<span class="kw">fetch</span>(<span class="str">'http://localhost:3001/api/books'</span>)</div>
+      </div>
+      <hr class="divider">
+      <div>
+        <div class="row-label">Javob (response) — 200 OK</div>
+        <div class="code"><span class="kw">[</span>
+  <span class="kw">{</span>
+    <span class="key">"id"</span>:     <span class="num">1</span>,
+    <span class="key">"title"</span>:  <span class="str">"O'tkan kunlar"</span>,
+    <span class="key">"author"</span>: <span class="str">"Abdulla Qodiriy"</span>,
+    <span class="key">"year"</span>:   <span class="num">1925</span>,
+    <span class="key">"genre"</span>:  <span class="str">"Roman"</span>
+  <span class="kw">}</span>,
+  <span class="kw">{</span> <span class="cm">... boshqa kitoblar ...</span> <span class="kw">}</span>
+<span class="kw">]</span></div>
+      </div>
+      <div class="status-row">
+        <span class="sc s200">200 — kitoblar massivi qaytadi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST -->
+  <div class="ep">
+    <div class="ep-head">
+      <span class="badge post">POST</span>
+      <span class="ep-path">/api/books</span>
+      <span class="ep-desc">Yangi kitob qo'shish</span>
+    </div>
+    <div class="ep-body">
+      <div class="two-col">
+        <div>
+          <div class="row-label">So'rov body</div>
+          <div class="code"><span class="kw">{</span>
+  <span class="key">"title"</span>:  <span class="str">"Sarob"</span>,
+  <span class="key">"author"</span>: <span class="str">"A. Qodiriy"</span>,
+  <span class="key">"year"</span>:   <span class="num">1936</span>,
+  <span class="key">"genre"</span>:  <span class="str">"Roman"</span>
+<span class="kw">}</span></div>
+        </div>
+        <div>
+          <div class="row-label">Javob — 201 Created</div>
+          <div class="code"><span class="kw">{</span>
+  <span class="key">"id"</span>:     <span class="num">1712345678</span>,
+  <span class="key">"title"</span>:  <span class="str">"Sarob"</span>,
+  <span class="key">"author"</span>: <span class="str">"A. Qodiriy"</span>,
+  <span class="key">"year"</span>:   <span class="num">1936</span>,
+  <span class="key">"genre"</span>:  <span class="str">"Roman"</span>
+<span class="kw">}</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="row-label">Headers (majburiy)</div>
+        <div class="code"><span class="key">"Content-Type"</span>: <span class="str">"application/json"</span></div>
+      </div>
+      <div class="status-row">
+        <span class="sc s201">201 — qo'shilgan kitob qaytadi</span>
+        <span class="sc s400">400 — maydon yetishmayapti</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE -->
+  <div class="ep">
+    <div class="ep-head">
+      <span class="badge del">DELETE</span>
+      <span class="ep-path">/api/books/:id</span>
+      <span class="ep-desc">Kitobni o'chirish</span>
+    </div>
+    <div class="ep-body">
+      <div class="two-col">
+        <div>
+          <div class="row-label">So'rov</div>
+          <div class="code"><span class="cm">// :id — kitobning id si</span>
+<span class="kw">fetch</span>(<span class="str">`/api/books/<span class="kw">${</span>id<span class="kw">}</span>`</span>, <span class="kw">{</span>
+  method: <span class="str">'DELETE'</span>
+<span class="kw">}</span>)</div>
+        </div>
+        <div>
+          <div class="row-label">Javob — 200 OK</div>
+          <div class="code"><span class="kw">{</span>
+  <span class="key">"message"</span>: <span class="str">"Kitob o'chirildi"</span>
+<span class="kw">}</span></div>
+        </div>
+      </div>
+      <div class="status-row">
+        <span class="sc s200">200 — muvaffaqiyatli o'chirildi</span>
+        <span class="sc s404">404 — kitob topilmadi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="section-lbl" style="margin-top: 32px;">Muhim eslatmalar</div>
+  <div class="notes">
+    <div class="note">
+      <strong>id qayerdan keladi?</strong> — GET so'rovdan kelgan har bir kitob obyektida <code>id</code> maydoni bor. O'chirishda shu <code>id</code> ni URL ga qo'shasiz.
+    </div>
+    <div class="note">
+      <strong>POST da body qanday yuboriladi?</strong> — <code>JSON.stringify()</code> bilan obyektni string ga o'tkazib, <code>body</code> ga yuboring. <code>Content-Type</code> headeri bo'lmasa server tushunmaydi.
+    </div>
+    <div class="note">
+      <strong>response.json() nima qiladi?</strong> — <code>fetch()</code> oddiy Response obyekti qaytaradi. <code>.json()</code> chaqirilmasa, ichidagi ma'lumotga kira olmaysiz. Bu ham async — <code>await</code> kerak.
+    </div>
+    <div class="note">
+      <strong>Xato tekshirish:</strong> — <code>response.ok</code> ni doim tekshiring. <code>false</code> bo'lsa server xato qaytargan demak (400, 404 va h.k.).
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
